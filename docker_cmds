@@ -6,10 +6,10 @@ docker run image_name //create container in the image
 docker run -it image_name //switch into the env of container on the cmd 
 
 # CMD that works on the env of the container:-
-- ls //shows all the directories in the container 
-- env //env var
-- mkdir dir_name // make new dir
-- exit //exit from the container's env
+1) ls //shows all the directories in the container 
+2) env //env var
+3) mkdir dir_name // make new dir
+4) exit //exit from the container's env
   
 docker images //To show all the images in the docker
 docker ps -a //To show all the list of containers on the docker 
@@ -22,3 +22,48 @@ docker rm container_id/container_name // To remove the container from the images
 docker rmi image_name //To remove the image
 
 docker pull image_name:version
+
+docker run -d image_name  //detach
+docker run -d --name custom_name image_name  //to customize the name of the container '--name' in the cmd with customContainer_name
+
+# Port Binding:-
+docker run -d -e MYSQL_ROOT_PASSWORD=password --name custom_name -p3000:3306 image_name //complete port binding with additional cmds
+-p3000:3306 is basically used for port binding where (HostPort:Container'sPort)
+
+# Troubleshoot Problems:-
+docker logs container_name //logs of particular container
+docker exec -it container_id/bin/bash     //It will switch into the bash
+docker exec -it container_name/bin/sh     //sh stands for shell, which can also used instead of bash with container_id or container_name
+
+# Bash env cmds:-
+1) Bash #env
+2) Bash #ls
+
+# Docker Networks:-
+docker network create network_name  
+docker network ls  //To show all the networks on the docker
+
+
+# Create mongoDB docker container for nodejs application:-
+docker run -d ^
+-p27017:27017 ^
+--name mongo ^
+--network mongo-network ^
+-e MONGO_INITDB_ROOT_USERNAME=name ^
+-e MONGO_INITDB_ROOT_PASSWORD=password ^
+mongo
+
+
+docker run -d ^
+-p8081:8081 ^
+--name mongo-express ^
+--network mongo-network ^
+-e ME_CONFIG_MONGODB_DMINUSERNAME=name ^
+-e ME_CONFIG_MONGODB_ADMINPASSWORD=password ^
+-e ME_CONFIG_MONGODB_URL="nodejsMongoUrl" ^
+mongo-express
+
+
+Windows (^ at line breaks)
+PowerShell (` at line breaks)
+Linux/MacOS (\ at line breaks)
