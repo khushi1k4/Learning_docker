@@ -1,0 +1,24 @@
+docker -v // To check the version of the docker
+docker // It will show all the cmd on the docker
+
+docker pull image_name //pull image from the dockerhub
+docker run image_name //create container in the image
+docker run -it image_name //switch into the env of container on the cmd 
+
+# CMD that works on the env of the container:-
+- ls //shows all the directories in the container 
+- env //env var
+- mkdir dir_name // make new dir
+- exit //exit from the container's env
+  
+docker images //To show all the images in the docker
+docker ps -a //To show all the list of containers on the docker 
+docker ps //shows the active or running container
+
+docker start container_name/container_id //To start the specific contianer
+docker stop container_name/container_id //To stop the particular container
+
+docker rm container_id/container_name // To remove the container from the images
+docker rmi image_name //To remove the image
+
+docker pull image_name:version
